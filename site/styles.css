@@ -151,6 +151,10 @@ body::after {
   margin-bottom: 30px;
 }
 
+.ok {
+  color: var(--green);
+}
+
 /* Generic fade-in for all lines */
 .boot p {
   opacity: 0;
@@ -269,6 +273,10 @@ body::after {
   font-size: 1.5rem;
   font-weight: 700;
   color: var(--text);
+}
+
+.dim {
+  color: var(--dim);
 }
 
 /* Section headings for screen readers and print; the prompt lines show the sections on screen */
@@ -667,6 +675,10 @@ body::after {
     font-weight: 700;
     font-size: 14px;
     color: #000 !important;
+  }
+
+  .dim {
+    color: #333 !important;
   }
 
   .meta {
