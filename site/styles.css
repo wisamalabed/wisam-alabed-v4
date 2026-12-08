@@ -2,6 +2,9 @@
    VARIABLES
 ========================= */
 :root {
+  /* Tell browsers the page is already dark (scrollbars, auto-dark modes) */
+  color-scheme: dark;
+
   /* Core Palette (Palestine-inspired) */
   --bg: #070b09;
   /* deep ink black */
@@ -582,6 +585,11 @@ body::after {
   /* =========================
      BODY AND TERMINAL
   ========================== */
+  /* Paper is white, so drop the dark scheme (it would darken the page margins) */
+  :root {
+    color-scheme: light;
+  }
+
   body {
     background: #fff !important;
     color: #000 !important;
