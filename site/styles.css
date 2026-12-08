@@ -347,7 +347,11 @@ body::after {
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+}
+
+/* Keep project links at the bottom of their card */
+.card p:has(.github-link) {
+  margin-top: auto;
 }
 
 .card:hover {
@@ -455,6 +459,7 @@ body::after {
 .desc {
   margin: 0;
   color: var(--text);
+  font-size: 13px;
 }
 
 .highlights {
