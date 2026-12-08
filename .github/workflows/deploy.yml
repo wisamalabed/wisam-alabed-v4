@@ -48,6 +48,13 @@ jobs:
 
           echo "Latest tag: $LATEST_TAG"
 
+          if [ -z "$COMMITS" ]; then
+            echo "No new commits since $LATEST_TAG; redeploying without a new version"
+            echo "VERSION=$LATEST_TAG" >> $GITHUB_ENV
+            echo "NEW_TAG=false" >> $GITHUB_ENV
+            exit 0
+          fi
+
           MAJOR=$(echo $LATEST_TAG | cut -d. -f1 | tr -d 'v')
           MINOR=$(echo $LATEST_TAG | cut -d. -f2)
           PATCH=$(echo $LATEST_TAG | cut -d. -f3)
@@ -67,17 +74,8 @@ jobs:
 
           VERSION="v$MAJOR.$MINOR.$PATCH"
           echo "VERSION=$VERSION" >> $GITHUB_ENV
+          echo "NEW_TAG=true" >> $GITHUB_ENV
           echo "Next version: $VERSION"
-
-          # Tag repo (safe)
-          git config user.name "github-actions"
-          git config user.email "github-actions@github.com"
-          if ! git rev-parse "$VERSION" >/dev/null 2>&1; then
-            git tag $VERSION
-            git push origin $VERSION
-          else
-            echo "Tag $VERSION already exists"
-          fi
 
       # 4. Inject metadata into index.html
       - name: Inject build metadata
@@ -103,3 +101,16 @@ jobs:
       # 7. Deploy to GitHub Pages
       - name: Deploy to GitHub Pages
         uses: actions/deploy-pages@v4
+
+      # 8. Tag the release, only after a successful deploy
+      - name: Tag release
+        if: env.NEW_TAG == 'true'
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          if git rev-parse "$VERSION" >/dev/null 2>&1; then
+            echo "Tag $VERSION already exists"
+          else
+            git tag "$VERSION"
+            git push origin "$VERSION"
+          fi
