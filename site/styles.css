@@ -597,7 +597,8 @@ body::after {
   .logo img,
   .copyleft-banner,
   .boot,
-  .cursor {
+  .cursor,
+  .download {
     display: none !important;
   }
 
