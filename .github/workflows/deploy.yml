@@ -85,6 +85,9 @@ jobs:
           ls -l site
           sed -i "s/\[ OK \] version: loading.../[ OK ] version: $VERSION/" site/index.html
           sed -i "s/\[ OK \] last deploy: loading.../[ OK ] last deploy: $DEPLOY_TIME | footprint: ${TOTAL_SIZE}KB/" site/index.html
+          # sed exits 0 even when nothing matches, so check the values landed
+          grep -qF "[ OK ] version: $VERSION" site/index.html || { echo "::error::version placeholder not found in site/index.html"; exit 1; }
+          grep -qF "[ OK ] last deploy: $DEPLOY_TIME" site/index.html || { echo "::error::deploy-time placeholder not found in site/index.html"; exit 1; }
 
       # 5. Upload the artifact for GitHub Pages
       - name: Upload Pages Artifact
