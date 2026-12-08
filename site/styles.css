@@ -509,6 +509,30 @@ body::after {
   filter: drop-shadow(0 0 3px var(--sand));
 }
 
+.icon-github {
+  fill: var(--text);
+  filter: drop-shadow(0 0 3px var(--text));
+}
+
+.contact-link {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--dim);
+  text-underline-offset: 3px;
+}
+
+.contact-link:hover,
+.contact-link:focus-visible {
+  color: var(--green-soft);
+  text-decoration-color: var(--green-soft);
+}
+
+.contact-link:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
 /* Hover effect for glow intensification */
 .contact p:hover svg {
   filter: drop-shadow(0 0 5px currentColor);
@@ -778,9 +802,15 @@ body::after {
     color: #000 !important;
   }
 
+  .contact-link {
+    color: #000 !important;
+    text-decoration: none !important;
+  }
+
   .icon-location,
   .icon-phone,
-  .icon-email {
+  .icon-email,
+  .icon-github {
     display: none !important;
   }
 
