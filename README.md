@@ -32,6 +32,19 @@ McGill University
 
 ---
 
+## ✏️ Editing content
+
+The site is plain HTML and CSS in `site/`, with no build step. Open
+`site/index.html` in a browser to preview it, and use print preview to check
+the printed layout.
+
+The [gist](https://gist.github.com/wisamalabed/6c826f000b9d865a34c0ba6a4841cdb1)
+is the source of truth for the resume's wording. The site can show less than
+the PDF, but never different wording, so make each wording change in both the
+gist and `site/index.html`, then regenerate the PDF as below.
+
+---
+
 ## 📄 Updating the PDF resume
 
 The PDF at `site/resume.pdf` is generated from the
@@ -63,5 +76,23 @@ TZ=UTC npx resumed export resume.json --theme "$PWD/pdf-theme.mjs" --output resu
 - The theme reads `basics.website`, not `basics.url`, for the site link, so
   the gist sets both.
 
-Copy `resume.pdf` to `site/resume.pdf`, commit it, and run the
-**Deploy Terminal Resume** workflow from the Actions tab to publish it.
+Copy `resume.pdf` to `site/resume.pdf`, commit it, and deploy as below.
+
+---
+
+## 🚀 Deploying
+
+Push to `main`, then run the **Deploy Terminal Resume** workflow from the
+Actions tab. It only runs when started by hand.
+
+- The version comes from the subject lines of the commits since the last
+  tag, and the biggest bump wins: `BREAKING CHANGE` in a subject bumps the
+  major version, a subject starting with exactly `feat:` the minor, and
+  anything else the patch. With no new commits, it redeploys under the same
+  version.
+- The workflow fills in the `version: loading...` and `last deploy: loading...`
+  lines in `site/index.html`. Leave those placeholders as they are; the deploy
+  fails if it can't find them.
+- The release tag is created only after a successful deploy.
+- If the deploy step fails with "No artifacts named github-pages", it's a
+  temporary GitHub problem. Re-run the job.
