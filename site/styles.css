@@ -621,11 +621,13 @@ body::after {
     background: none !important;
     border: none !important;
     padding: 0 !important;
+    box-shadow: none !important;
   }
 
   .logo-text,
   .sys-name,
-  .sys-tag {
+  .sys-tag,
+  .man h2 {
     color: #000 !important;
     text-shadow: none !important;
   }
@@ -682,6 +684,10 @@ body::after {
     list-style-type: disc;
   }
 
+  .highlights li::before {
+    content: none;
+  }
+
   /* =========================
      GRID CARDS
   ========================== */
@@ -701,6 +707,35 @@ body::after {
   .card p {
     color: #000 !important;
     text-shadow: none !important;
+  }
+
+  /* Gradient text is clipped to a background, which browsers don't print by default */
+  .card h3,
+  .man h1 {
+    background: none !important;
+    -webkit-text-fill-color: currentColor !important;
+    color: #000 !important;
+  }
+
+  .card::after {
+    display: none !important;
+  }
+
+  .github-link {
+    color: #000 !important;
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+
+  .github-link::before {
+    content: none;
+  }
+
+  /* Show where project links go on paper */
+  .card .github-link::after {
+    content: " " attr(href);
   }
 
   /* =========================
