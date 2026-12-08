@@ -19,9 +19,7 @@
   --sand: #f0e6b8;
   /* sand tone from flag */
   --cyan: #4dfcff;
-  --red-rgb: 229, 57, 53;
   --green-rgb: 0, 200, 83;
-  --sand-rgb: 200, 182, 138;
 
   /* Typography */
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
@@ -34,7 +32,6 @@
   /* Animations */
   --blink-duration: 1s;
   --flicker-duration: 4s;
-  --metadata-flicker-duration: 3s;
 }
 
 /* =========================
@@ -199,7 +196,7 @@ body::after {
   --i: 8;
 }
 
-/* Metadata flicker */
+/* Build metadata lines */
 #version-line,
 #deploy-line {
   color: var(--green-soft);
@@ -214,31 +211,6 @@ body::after {
 @keyframes bootIn {
   to {
     opacity: 1;
-  }
-}
-
-/* Flicker animation for metadata lines */
-@keyframes metadata-flicker {
-
-  0%,
-  100% {
-    opacity: 1;
-  }
-
-  92% {
-    opacity: 1;
-  }
-
-  93% {
-    opacity: 0.85;
-  }
-
-  94% {
-    opacity: 1;
-  }
-
-  97% {
-    opacity: 0.9;
   }
 }
 
@@ -390,13 +362,6 @@ body::after {
   -webkit-text-fill-color: transparent;
   z-index: 1;
 }
-
-/* Fallback: solid color for accessibility if gradient fails */
-.card:hover h3 {
-  color: var(--text);
-  /* ensures visibility above gradient overlay */
-}
-
 
 /* =========================
    Project Showcase
@@ -607,7 +572,6 @@ body::after {
   body::before,
   body::after,
   .logo img,
-  .theme-switch,
   .copyleft-banner,
   .boot,
   .cursor {
@@ -756,7 +720,6 @@ body::after {
      CURSOR AND ANIMATIONS
   ========================== */
   .blink,
-  .flicker,
   #version-line,
   #deploy-line {
     animation: none !important;
