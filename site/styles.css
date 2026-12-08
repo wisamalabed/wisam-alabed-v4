@@ -718,6 +718,8 @@ body::after {
     margin-bottom: 8px;
     background: none !important;
     box-shadow: none !important;
+    /* Keep each card on one page */
+    break-inside: avoid;
   }
 
   .card h3,
